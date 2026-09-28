@@ -302,10 +302,18 @@ export default function Home() {
   };
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const isScrolled = window.scrollY > 40;
+          setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -768,14 +776,14 @@ export default function Home() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="nav-helpline"
-              title="WhatsApp: 0334-7471920"
+              title="WhatsApp: +92 334 7471920"
             >
               <div className="nav-helpline-icon">
                 <Phone size={17} />
               </div>
               <div className="nav-helpline-text">
                 <span className="nav-helpline-label">WHATSAPP</span>
-                <span className="nav-helpline-number">0334-7471920</span>
+                <span className="nav-helpline-number">+92 334 7471920</span>
               </div>
             </a>
 
@@ -833,13 +841,14 @@ export default function Home() {
               rel="noopener noreferrer" 
               className="nav-helpline mobile-helpline"
               onClick={() => setIsMobileMenuOpen(false)}
+              title="WhatsApp: +92 334 7471920"
             >
               <div className="nav-helpline-icon">
                 <Phone size={18} />
               </div>
               <div className="nav-helpline-text">
                 <span className="nav-helpline-label">WHATSAPP</span>
-                <span className="nav-helpline-number">0334-7471920</span>
+                <span className="nav-helpline-number">+92 334 7471920</span>
               </div>
             </a>
 
@@ -1467,7 +1476,7 @@ export default function Home() {
                       </a>
                     </div>
                     <button
-                      onClick={() => copyToClipboard('+923347471920', 'phone')}
+                      onClick={() => copyToClipboard('+92 334 7471920', 'phone')}
                       title="Copy Phone"
                       className="btn btn-secondary"
                       style={{ padding: '0.45rem 0.8rem', borderRadius: '8px', fontSize: '0.8rem', gap: '0.35rem' }}
@@ -2072,7 +2081,7 @@ export default function Home() {
         <div className="container">
           <div className="social-links">
             <a href="mailto:reply2ikramullah@gmail.com" className="social-link" title="Email Ikram Ullah"><Mail size={18} /></a>
-            <a href="https://wa.me/923347471920" target="_blank" rel="noopener noreferrer" className="social-link" title="WhatsApp"><MessageCircle size={18} /></a>
+            <a href="https://wa.me/923347471920" target="_blank" rel="noopener noreferrer" className="social-link" title="WhatsApp: +92 334 7471920"><MessageCircle size={18} /></a>
             <a href="https://www.linkedin.com/in/ikram-ullah-7b582a1a9/" target="_blank" rel="noopener noreferrer" className="social-link" title="LinkedIn"><LinkedinIcon size={18} /></a>
           </div>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>

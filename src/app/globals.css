@@ -28,20 +28,40 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color-scheme: dark;
+  overscroll-behavior-y: none;
 }
 
 body {
   background-color: var(--bg-primary);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(129, 140, 248, 0.08) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.5) 0px, transparent 100%);
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  position: relative;
+}
+
+/* Hardware-accelerated fixed ambient background layer:
+   Paints once to GPU memory instead of re-rasterizing on every scroll step.
+   Completely prevents white flashes/flickers on low-spec GPUs. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(129, 140, 248, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.5) 0px, transparent 100%);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -218,7 +238,9 @@ section {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.25s ease;
+  transition: padding 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .navbar.scrolled {
@@ -329,6 +351,7 @@ section {
   gap: 0.55rem;
   text-decoration: none;
   transition: opacity 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav-helpline:hover {
@@ -489,12 +512,17 @@ section {
   z-index: 1;
   pointer-events: none;
   opacity: 0.65;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  contain: paint layout;
 }
 
 .wave-svg {
   width: 100%;
   height: 100%;
-  transform: scale(1.05);
+  transform: scale(1.05) translateZ(0);
+  -webkit-transform: scale(1.05) translateZ(0);
+  will-change: transform;
 }
 
 @keyframes waveMove {
@@ -1052,6 +1080,14 @@ section {
 }
 
 @media (max-width: 480px) {
+  .nav-right {
+    gap: 0.75rem;
+  }
+
+  .nav-helpline-number {
+    font-size: 0.8rem;
+  }
+
   .hero-stats-ribbon {
     grid-template-columns: 1fr;
   }
