@@ -83,6 +83,24 @@ const AppleIcon = ({ size = 16, className = "", style = {} }: { size?: number; c
   </svg>
 );
 
+const PakistanFlag = ({ width = 16, height = 11 }: { width?: number; height?: number }) => (
+  <svg 
+    width={width} 
+    height={height} 
+    viewBox="0 0 16 11" 
+    fill="none" 
+    xmlns="http://www.w3.org/2000/svg"
+    style={{ borderRadius: '2px', display: 'inline-block', verticalAlign: 'middle', flexShrink: 0, boxShadow: '0 0 1px rgba(0,0,0,0.5)' }}
+    aria-label="Pakistan flag"
+  >
+    <rect width="16" height="11" fill="#01411C" rx="1.5" />
+    <rect width="4" height="11" fill="#FFFFFF" />
+    <circle cx="10" cy="5.5" r="3" fill="#FFFFFF" />
+    <circle cx="10.8" cy="5" r="2.6" fill="#01411C" />
+    <polygon points="11.2,3.3 11.7,4.4 12.8,4.4 11.9,5.1 12.3,6.2 11.2,5.5 10.2,6.2 10.6,5.1 9.7,4.4 10.8,4.4" fill="#FFFFFF" />
+  </svg>
+);
+
 const WaveBackground = () => (
   <div className="wave-bg-container">
     <svg className="wave-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -779,12 +797,10 @@ export default function Home() {
               title="WhatsApp: +92 334 7471920"
             >
               <div className="nav-helpline-icon">
-                <Phone size={17} />
+                <Phone size={13} />
               </div>
-              <div className="nav-helpline-text">
-                <span className="nav-helpline-label">WHATSAPP</span>
-                <span className="nav-helpline-number">+92 334 7471920</span>
-              </div>
+              <PakistanFlag width={15} height={10} />
+              <span className="nav-helpline-number">+92 334 7471920</span>
             </a>
 
             <a href="#contact" className="btn btn-primary nav-cta-btn">
@@ -844,12 +860,10 @@ export default function Home() {
               title="WhatsApp: +92 334 7471920"
             >
               <div className="nav-helpline-icon">
-                <Phone size={18} />
+                <Phone size={14} />
               </div>
-              <div className="nav-helpline-text">
-                <span className="nav-helpline-label">WHATSAPP</span>
-                <span className="nav-helpline-number">+92 334 7471920</span>
-              </div>
+              <PakistanFlag width={16} height={11} />
+              <span className="nav-helpline-number">+92 334 7471920</span>
             </a>
 
             <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="btn btn-primary" style={{ textAlign: 'center' }}>
@@ -862,6 +876,20 @@ export default function Home() {
       <main>
         {/* Hero Section */}
         <section className="hero-section">
+          {/* Full-Banner Background Image on the right with left shade effect */}
+          <div className="hero-bg-banner-backdrop" aria-hidden="true">
+            <img 
+              src="/hero-banner.jpg" 
+              alt="" 
+              className="hero-bg-banner-img"
+              loading="eager"
+            />
+            <div className="hero-bg-shade-left" />
+            <div className="hero-bg-shade-top" />
+            <div className="hero-bg-shade-bottom" />
+            <div className="hero-bg-glow" />
+          </div>
+
           <WaveBackground />
           
           <div className="hero-container">
@@ -1468,10 +1496,11 @@ export default function Home() {
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>WHATSAPP / PHONE</div>
                       <a 
                         href="https://wa.me/923347471920?text=Hello%20Ikram,%20I%20reviewed%20your%20portfolio..."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ fontSize: '0.95rem', fontWeight: 600, color: '#ffffff' }}
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        style={{ fontSize: '0.92rem', fontWeight: 600, color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                       >
+                        <PakistanFlag width={16} height={11} />
                         +92 334 7471920
                       </a>
                     </div>

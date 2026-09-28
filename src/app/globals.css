@@ -346,16 +346,22 @@ section {
 }
 
 .nav-helpline {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: all 0.2s ease;
   white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
 }
 
 .nav-helpline:hover {
-  opacity: 0.88;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.35);
+  transform: translateY(-1px);
 }
 
 .nav-helpline-icon {
@@ -365,26 +371,11 @@ section {
   justify-content: center;
 }
 
-.nav-helpline-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-  text-align: left;
-}
-
-.nav-helpline-label {
-  font-size: 0.58rem;
-  font-weight: 700;
-  color: #22c55e;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .nav-helpline-number {
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: 0.76rem;
+  font-weight: 700;
   color: #ffffff;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   font-family: var(--font-mono);
 }
 
@@ -446,18 +437,101 @@ section {
 
 /* Hero Section */
 .hero-section {
-  min-height: 86vh;
+  min-height: 88vh;
   display: flex;
   align-items: center;
   position: relative;
-  padding-top: 5.25rem;
+  padding-top: 5.5rem;
   padding-bottom: 3.5rem;
   overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* Full Banner Background Backdrop positioned on the right */
+.hero-bg-banner-backdrop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-bg-banner-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.88;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Left side shade effect: fades into dark slate where text sits */
+.hero-bg-shade-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 58%;
+  background: linear-gradient(
+    to right,
+    #080d1a 0%,
+    #080d1a 20%,
+    rgba(8, 13, 26, 0.96) 42%,
+    rgba(8, 13, 26, 0.65) 70%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Top & Bottom seamless edge blending */
+.hero-bg-shade-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 25%;
+  background: linear-gradient(to bottom, #080d1a 0%, rgba(8, 13, 26, 0.5) 50%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-bg-shade-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 25%;
+  background: linear-gradient(to top, #080d1a 0%, rgba(8, 13, 26, 0.7) 50%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Ambient glow accent behind the tech graphics */
+.hero-bg-glow {
+  position: absolute;
+  top: 25%;
+  right: 15%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.08) 50%, transparent 70%);
+  filter: blur(50px);
+  z-index: 1;
+  pointer-events: none;
+  transform: translateZ(0);
 }
 
 .hero-container {
   width: 100%;
-  max-width: 1050px;
+  max-width: 1280px;
   margin-left: clamp(1.5rem, 5vw, 4.5rem);
   margin-right: auto;
   padding-right: 1.5rem;
@@ -1010,9 +1084,31 @@ section {
   }
 }
 
+@media (max-width: 1080px) {
+  .hero-bg-banner-backdrop {
+    width: 75%;
+    opacity: 0.65;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 1.25rem;
+  }
+  
+  .hero-bg-banner-backdrop {
+    width: 100%;
+    opacity: 0.28;
+  }
+
+  .hero-bg-shade-left {
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      #080d1a 0%,
+      rgba(8, 13, 26, 0.95) 45%,
+      rgba(8, 13, 26, 0.8) 100%
+    );
   }
   
   section {
