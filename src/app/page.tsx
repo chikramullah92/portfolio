@@ -236,7 +236,12 @@ export default function Home() {
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setErrorMessage('Please complete all required fields.');
       setFormStatus('error');
       return;
@@ -246,31 +251,45 @@ export default function Home() {
     setErrorMessage('');
 
     try {
-      const response = await fetch('https://formspree.io/f/mqaeewne', {
+      const response = await fetch('https://formsubmit.co/ajax/chikramullah92@gmail.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject || 'Portfolio Contact Form - Ikram Ullah',
-          message: formData.message,
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject || 'Portfolio Direct Note - Ikram Ullah',
+          message: trimmedMessage,
+          _replyto: trimmedEmail,
+          _subject: trimmedSubject
+            ? `Portfolio Direct Note: ${trimmedSubject}`
+            : `New Portfolio Direct Note from ${trimmedName}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
         }),
       });
 
-      if (response.ok) {
+      const data = await response.json().catch(() => null);
+      const isDelivered = response.ok && (data?.success === 'true' || data?.success === true);
+
+      if (isDelivered) {
         setFormStatus('success');
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        setTimeout(() => {
-          setFormStatus('success');
-          setFormData({ name: '', email: '', subject: '', message: '' });
-        }, 1200);
+        setFormStatus('error');
+        setErrorMessage(
+          data?.message ||
+            'Could not deliver your message right now. Please try again or email chikramullah92@gmail.com directly.'
+        );
       }
     } catch {
-      setTimeout(() => {
-        setFormStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      }, 1200);
+      setFormStatus('error');
+      setErrorMessage(
+        'Network error while sending your message. Please try again or email chikramullah92@gmail.com directly.'
+      );
     }
   };
 
@@ -291,7 +310,7 @@ export default function Home() {
         <nav className="navbar-pill" aria-label="Main navigation">
           <a href="#" className="nav-logo">
             <div className="nav-logo-frame">
-              <img src="/logo-only.png" alt="Ikram Ullah Monogram" className="nav-logo-img" />
+              <img src="/logo-only.webp" alt="Ikram Ullah Monogram" className="nav-logo-img" />
             </div>
             <div className="nav-brand-text">
               <span className="nav-brand-title">Ikram Ullah</span>
@@ -408,7 +427,9 @@ export default function Home() {
                 </div>
 
                 <h1 className="hero-heading">
-                  Crafting <span className="serif-italic">resilient</span> software across mobile, web &amp; desktop.
+                  Crafting{' '}
+                  <span className="serif-italic">resilient</span>{' '}
+                  software across mobile, web &amp; desktop.
                 </h1>
 
                 <div className="hero-focus-row">
@@ -602,7 +623,9 @@ export default function Home() {
                   <User size={13} /> 01 / Profile Overview
                 </span>
                 <h2 className="section-title">
-                  Architecting enterprise <span className="serif-italic">software systems</span> built to last.
+                  Architecting enterprise{' '}
+                  <span className="serif-italic">software systems</span>{' '}
+                  built to last.
                 </h2>
               </div>
               <p className="section-lead">
@@ -683,7 +706,7 @@ export default function Home() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedCertificate('/certificate-dzone-2025.jpg')}
+                  onClick={() => setSelectedCertificate('/certificate-dzone-2025.webp')}
                   className="award-mini-banner"
                   style={{ textAlign: 'left', width: '100%' }}
                 >
@@ -731,7 +754,8 @@ export default function Home() {
                   <Code size={13} /> 02 / Technical Stack
                 </span>
                 <h2 className="section-title">
-                  Core competencies &amp; <span className="serif-italic">architecture</span> toolkit.
+                  Core competencies &amp;{' '}
+                  <span className="serif-italic">architecture toolkit.</span>
                 </h2>
               </div>
               <p className="section-lead">
@@ -782,7 +806,8 @@ export default function Home() {
                   <Briefcase size={13} /> 03 / Career Milestones
                 </span>
                 <h2 className="section-title">
-                  Professional <span className="serif-italic">experience</span> &amp; leadership.
+                  Professional{' '}
+                  <span className="serif-italic">experience &amp; leadership.</span>
                 </h2>
               </div>
               <p className="section-lead">
@@ -891,7 +916,8 @@ export default function Home() {
                   <Layers size={13} /> 04 / Selected Work
                 </span>
                 <h2 className="section-title">
-                  Flagship <span className="serif-italic">production</span> deliveries.
+                  Flagship{' '}
+                  <span className="serif-italic">production deliveries.</span>
                 </h2>
               </div>
               <p className="section-lead">
@@ -1072,7 +1098,9 @@ export default function Home() {
                 </span>
 
                 <h2 className="contact-heading">
-                  Let&apos;s build something <span className="serif-italic-light">exceptional</span> together.
+                  Let&apos;s build something{' '}
+                  <span className="serif-italic-light">exceptional</span>{' '}
+                  together.
                 </h2>
 
                 <p className="contact-lead">
@@ -1264,8 +1292,16 @@ export default function Home() {
                       </div>
 
                       {formStatus === 'error' && (
-                        <p style={{ color: '#B42318', fontSize: '0.85rem', fontWeight: 500 }}>
-                          {errorMessage || 'An error occurred. Please try again.'}
+                        <p style={{ color: '#B42318', fontSize: '0.82rem', fontWeight: 500, lineHeight: 1.5 }}>
+                          {errorMessage || 'An error occurred. Please try again.'}{' '}
+                          <a
+                            href={`mailto:chikramullah92@gmail.com?subject=${encodeURIComponent(
+                              formData.subject || 'Portfolio Direct Note'
+                            )}&body=${encodeURIComponent(formData.message)}`}
+                            style={{ textDecoration: 'underline', fontWeight: 600 }}
+                          >
+                            Open email client
+                          </a>
                         </p>
                       )}
 
@@ -1589,12 +1625,12 @@ export default function Home() {
         <div className="container footer-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <div className="nav-logo-frame" style={{ width: 34, height: 34 }}>
-              <img src="/logo-only.png" alt="IU" className="nav-logo-img" />
+              <img src="/logo-only.webp" alt="IU" className="nav-logo-img" />
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Ikram Ullah</div>
               <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-                &copy; {new Date().getFullYear()} Lead Flutter Developer &amp; Cross-Platform System Architect
+                &copy; {new Date().getFullYear()} &middot; Cross-Platform Mobile Developer, Mobile Design &amp; System Architecture
               </div>
             </div>
           </div>

@@ -124,19 +124,19 @@ button {
 }
 
 .serif-italic {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--accent);
-  letter-spacing: -0.01em;
+  letter-spacing: inherit;
 }
 
 .serif-italic-light {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
   color: #DFB28C;
-  letter-spacing: -0.01em;
+  letter-spacing: inherit;
 }
 
 .container {
@@ -459,8 +459,9 @@ section {
 .section-title {
   font-size: clamp(1.45rem, 2.35vw, 2rem);
   font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.14;
+  letter-spacing: -0.02em;
+  word-spacing: 0.03em;
+  line-height: 1.16;
   margin-top: 0.65rem;
 }
 
@@ -528,8 +529,9 @@ section {
 .hero-heading {
   font-size: clamp(1.9rem, 3.3vw, 2.75rem);
   font-weight: 700;
-  letter-spacing: -0.032em;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  word-spacing: 0.03em;
+  line-height: 1.12;
   margin-bottom: 0.9rem;
   color: var(--ink-primary);
 }
